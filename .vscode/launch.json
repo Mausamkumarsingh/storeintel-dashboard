@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: FastAPI Backend",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "D:\\Python313\\python.exe",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--port",
+        "8000"
+      ],
+      "jinja": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python: Streamlit Dashboard",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "D:\\Python313\\python.exe",
+      "module": "streamlit",
+      "args": [
+        "run",
+        "app/dashboard.py"
+      ],
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run Full Store Intelligence App",
+      "configurations": [
+        "Python: FastAPI Backend",
+        "Python: Streamlit Dashboard"
+      ]
+    }
+  ]
+}

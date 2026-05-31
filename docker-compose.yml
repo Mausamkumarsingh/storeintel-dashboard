@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: store_intelligence_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - store_data:/workspace/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/store_intelligence.db
+      - LAYOUT_FILE_PATH=./data/store_layout.json
+      - POS_FILE_PATH=./data/pos_transactions.csv
+    restart: always
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: store_intelligence_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - store_data:/workspace/data
+    environment:
+      - API_URL=http://api:8000
+      - DATABASE_URL=sqlite:///./data/store_intelligence.db
+    depends_on:
+      - api
+    restart: always
+
+volumes:
+  store_data:
